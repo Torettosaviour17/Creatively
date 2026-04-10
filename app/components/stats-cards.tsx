@@ -7,7 +7,7 @@ const stats = [
 
 export function StatsCards() {
   return (
-    <div className="grid grid-cols-4 gap-2.5 mb-5">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-5">
       {stats.map((stat) => (
         <div
           key={stat.label}

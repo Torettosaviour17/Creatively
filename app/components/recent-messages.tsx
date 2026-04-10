@@ -36,27 +36,30 @@ export function RecentMessages({ onOpenInbox }: { onOpenInbox: () => void }) {
         </h2>
         <button
           onClick={onOpenInbox}
-          className="text-xs text-brand-purple cursor-pointer"
+          className="text-xs text-brand-purple cursor-pointer hover:underline"
         >
           Open inbox ↗
         </button>
       </div>
-      <div className="flex gap-0 border-b border-border-tertiary mb-3">
+
+      {/* Scrollable tabs on mobile */}
+      <div className="flex gap-0 border-b border-border-tertiary mb-3 overflow-x-auto whitespace-nowrap scrollbar-hide">
         <button className="text-xs px-3 py-1.5 text-brand-purple border-b-2 border-brand-purple font-medium -mb-px">
           All
         </button>
-        <button className="text-xs px-3 py-1.5 text-text-secondary">
+        <button className="text-xs px-3 py-1.5 text-text-secondary hover:text-text-primary">
           Unread (7)
         </button>
-        <button className="text-xs px-3 py-1.5 text-text-secondary">
+        <button className="text-xs px-3 py-1.5 text-text-secondary hover:text-text-primary">
           Projects
         </button>
       </div>
-      <div>
+
+      <div className="space-y-1">
         {messages.map((m, i) => (
           <div
             key={i}
-            className="flex gap-2 p-2 rounded-md cursor-pointer hover:bg-background-secondary mb-1"
+            className="flex gap-2 p-2 rounded-md cursor-pointer hover:bg-background-secondary transition-colors"
           >
             <div
               className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-medium shrink-0 ${m.color}`}
@@ -71,7 +74,7 @@ export function RecentMessages({ onOpenInbox }: { onOpenInbox: () => void }) {
                 {m.text}
               </div>
             </div>
-            <div className="flex flex-col items-end gap-1">
+            <div className="flex flex-col items-end gap-1 shrink-0">
               <div className="text-[10px] text-text-tertiary">{m.time}</div>
               {m.unread && (
                 <div className="w-1.5 h-1.5 rounded-full bg-brand-purple" />

@@ -11,23 +11,21 @@ import { RecentMessages } from "./components/recent-messages";
 export default function DashboardPage() {
   const handlePrompt = (prompt: string) => {
     console.log("AI Prompt:", prompt);
-    // Here you can connect to your own AI service or update state
   };
 
   const handleViewAll = (section: string) => {
     console.log(`Navigate to ${section}`);
-    // Here you can implement routing or modal opening
   };
 
   return (
-    <div className="flex h-[680px] bg-background-tertiary rounded-lg overflow-hidden border border-border-tertiary">
+    <div className="flex h-screen md:h-[680px] bg-background-tertiary md:rounded-lg overflow-hidden border border-border-tertiary">
       <Sidebar />
-      <main className="flex-1 flex flex-col overflow-hidden">
+      <main className="flex-1 flex flex-col overflow-hidden pb-16 md:pb-0">
         <Topbar />
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto p-4 md:p-5">
           <AIPanel onPrompt={handlePrompt} />
           <StatsCards />
-          <div className="grid grid-cols-2 gap-3.5 mb-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 mb-5">
             <TopMatches onViewAll={() => handleViewAll("top matches")} />
             <ActiveProjects
               onViewAll={() => handleViewAll("active projects")}

@@ -36,16 +36,16 @@ export function AIPanel({ onPrompt }: AIPanelProps) {
       </div>
       <p className="text-xs text-brand-purple-dark leading-relaxed mb-2.5">
         Based on your upcoming product launch, I&apos;ve found 3 top-rated
-        designers and 2 video editors available this week. Your &quot; Brand
-        Identity &quot; project is 68% complete — want me to send a check-in to
+        designers and 2 video editors available this week. Your &quot;Brand
+        Identity&quot; project is 68% complete — want me to send a check-in to
         Kofi?
       </p>
-      <div className="flex gap-2 flex-wrap">
+      <div className="flex flex-wrap gap-2">
         {chips.map((chip) => (
           <button
             key={chip.label}
             onClick={() => onPrompt(chip.prompt)}
-            className="text-[11px] px-2.5 py-1 rounded-full border border-[#AFA9EC] text-brand-purple-dark bg-background-primary hover:bg-brand-purple-light cursor-pointer"
+            className="text-[11px] px-2.5 py-1 rounded-full border border-[#AFA9EC] text-brand-purple-dark bg-background-primary hover:bg-brand-purple-light cursor-pointer whitespace-nowrap"
           >
             {chip.label}
           </button>
